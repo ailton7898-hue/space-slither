@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Space Slither</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- iOS (PWA / Adicionar à Tela de Início) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body>
+
+  <h1>🪱 Space Slither</h1>
+
+  <div class="hud">
+    <div>Pontos: <strong id="score">0</strong></div>
+    <div>Recorde: <strong id="best">0</strong></div>
+    <div>Velocidade: <strong id="speed">1.0x</strong></div>
+    <div>Nível: <strong id="level">1</strong></div>
+  </div>
+
+  <p class="tips">
+    Setas = mover • Espaço = pausar • Enter = reiniciar
+    <br />
+    <span style="opacity:.75">No celular: deslize o dedo (swipe) para mudar direção</span>
+  </p>
+
+  <!-- Wrapper do jogo: canvas + overlay juntos -->
+  <div class="game-wrap">
+    <canvas id="game" width="400" height="400"></canvas>
+
+    <!-- Overlay (Start / Pausa / Game Over) -->
+    <div id="overlay" class="overlay hidden">
+      <div class="panel">
+        <h2 id="overlayTitle">Pausado</h2>
+        <p id="overlayText">Aperte Espaço para continuar.</p>
+
+        <div class="buttons">
+          <button id="btnResume">Continuar</button>
+          <button id="btnRestart">Reiniciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

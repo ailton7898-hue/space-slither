@@ -1,0 +1,118 @@
+html, body{
+  height: 100%;
+  margin: 0;
+  overflow: hidden;       /* ✅ evita scroll no mobile */
+  touch-action: none;     /* ✅ evita gestos do browser (pan/zoom) */
+}
+
+body{
+  text-align: center;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* wrapper do jogo (canvas + overlay em cima) */
+.game-wrap{
+  position: relative;
+  width: min(1200px, 100%);   /* ✅ sem espaço no min() */
+  margin: 0 auto;
+}
+
+/* HUD */
+.hud{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 8px 0;
+  font-size: 18px;
+  flex-wrap: wrap;
+}
+
+.tips{
+  opacity: 0.85;
+  margin: 6px 0 10px;
+  font-size: 14px;
+}
+
+/* Canvas */
+canvas{
+  display: block;
+  background: #000;
+  border: 2px solid #fff;
+  margin: 10px auto 0;
+  max-width: 100%;
+  height: auto;               /* ✅ evita "esticar" estranho quando não for fullscreen */
+  touch-action: none;         /* ✅ essencial pro swipe funcionar sem scroll */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== Overlay (Start / Pausa / Game Over) ===== */
+/* ✅ Se seu canvas for fullscreen (width/height = window.innerWidth/innerHeight),
+   o overlay tem que cobrir a tela inteira */
+.overlay{
+  position: fixed;            /* ✅ cobre a tela toda */
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(3px);
+  z-index: 9999;
+}
+
+.overlay.hidden{
+  display: none;
+}
+
+.panel{
+  width: min(360px, 92%);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+}
+
+.panel h2{
+  margin: 6px 0 8px;
+}
+
+.panel p{
+  margin: 0 0 14px;
+  opacity: 0.9;
+}
+
+.buttons{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button{
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  background: #9ae6ff;
+  color: #0b1020;
+}
+
+button:hover{
+  filter: brightness(1.05);
+}
+
+button:active{
+  transform: translateY(1px);
+}
+
+/* opcional: melhora no mobile */
+@media (max-width: 480px){
+  body{ padding: 14px; }
+  .hud{ font-size: 16px; gap: 12px; }
+}
